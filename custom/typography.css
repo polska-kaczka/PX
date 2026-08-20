@@ -1,0 +1,324 @@
+/* ==========================================================================
+   PX KABEL — APPLE PRO DARK TYPOGRAPHY SYSTEM (custom/typography.css)
+   Monolithic Apple SF Pro Type Stack, Aggressive Negative Kerning & Hierarchy
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LOCAL APPLE SF PRO FONTS (@font-face)
+   -------------------------------------------------------------------------- */
+
+/* SF Pro Display — 400 (Regular) */
+@font-face {
+  font-family: 'SF Pro Display';
+  src: local('SF Pro Display Regular'), local('SF Pro Display'), local('.SFUIDisplay-Regular');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Display — 600 (Semibold) */
+@font-face {
+  font-family: 'SF Pro Display';
+  src: local('SF Pro Display Semibold'), local('SF Pro Display-Semibold'), local('.SFUIDisplay-Semibold');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Display — 700 (Bold) */
+@font-face {
+  font-family: 'SF Pro Display';
+  src: local('SF Pro Display Bold'), local('SF Pro Display-Bold'), local('.SFUIDisplay-Bold');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Text — 400 (Regular) */
+@font-face {
+  font-family: 'SF Pro Text';
+  src: local('SF Pro Text Regular'), local('SF Pro Text'), local('.SFUIText-Regular');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Text — 500 (Medium) */
+@font-face {
+  font-family: 'SF Pro Text';
+  src: local('SF Pro Text Medium'), local('SF Pro Text-Medium'), local('.SFUIText-Medium');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Text — 600 (Semibold) */
+@font-face {
+  font-family: 'SF Pro Text';
+  src: local('SF Pro Text Semibold'), local('SF Pro Text-Semibold'), local('.SFUIText-Semibold');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   2. SYSTEM DESIGN TOKENS (Monolithic Apple Stack)
+   -------------------------------------------------------------------------- */
+:root {
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Geist", sans-serif !important;
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Geist", sans-serif !important;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+
+  /* Aggressive Apple Negative Tracking Tokens */
+  --ls-hero: -0.04em;
+  --ls-display-lg: -0.038em;
+  --ls-display-md: -0.035em;
+  --ls-lead: -0.012em;
+  --ls-body: -0.012em;
+  --ls-caption: -0.012em;
+}
+
+/* --------------------------------------------------------------------------
+   3. APPLE PRO HEADINGS & TRACKING (>= 36px -> -0.035em to -0.04em)
+   -------------------------------------------------------------------------- */
+
+h1, h2,
+.px-hero-title,
+.t-hero,
+.t-display-lg,
+.px-apple-gradient-text {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.038em !important;
+}
+
+h3, h4,
+.t-display-md,
+.t-tagline {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.024em !important;
+}
+
+/* Metrics & Numerical Figures (Tabular Nums + Bold Negative Tracking) */
+.px-metric-number,
+.px-sla-card-num,
+.px-fancy-sculpt,
+.px-grid-lanes .px-apple-gradient-text {
+  font-family: var(--font-display) !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.04em !important;
+  font-weight: 700 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. TECHNICAL KICKERS / OVERLINES (Apple 11px uppercase)
+   -------------------------------------------------------------------------- */
+.px-fancy-tech,
+.px-kicker,
+.px-pillar-kicker,
+.px-dock-kicker,
+.px-hub-btn-badge,
+.px-filter-select-label,
+.px-map-popup-badge,
+.px-map-popup-metric,
+.px-hub-btn-metric,
+.px-status-badge,
+.px-tag-badge,
+.px-map-marker-label {
+  font-family: var(--font-display) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #a1a1a6 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. BODY, DESCRIPTIONS & INPUTS (SF Pro Text, -0.012em tracking)
+   -------------------------------------------------------------------------- */
+body,
+p,
+input,
+textarea,
+select,
+button,
+.t-body,
+.t-body-strong,
+.t-lead,
+.t-caption,
+.t-caption-strong,
+.px-grid-products article,
+.px-grid-products article p,
+.px-cert-row,
+.px-form-grid,
+.px-form-grid input,
+.px-form-grid textarea,
+.px-dropdown-item,
+.px-filter-select,
+.leaflet-container,
+.px-map-popup-desc,
+.px-map-popup-title,
+.px-hub-btn-name,
+.px-pillar-desc {
+  font-family: var(--font-text);
+  letter-spacing: -0.012em !important;
+}
+
+/* Screen Reader Utility */
+.px-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border-width: 0 !important;
+}
+
+/* Quote Card Typography (Clean Apple Display Standard, No Serif Italic) */
+x-import[component-from-global-scope*="QuoteCard"] q,
+x-import[component-from-global-scope*="QuoteCard"] blockquote,
+x-import[component-from-global-scope*="QuoteCard"] p:first-of-type,
+.px-quote-text {
+  font-family: var(--font-display) !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.25 !important;
+}
+
+/* Apple Pro Optical Gradient Text with Descender Protection */
+.px-apple-gradient-text {
+  background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  display: inline-block;
+  padding-top: 0.08em;
+  padding-bottom: 0.18em;
+  padding-left: 0.02em;
+  padding-right: 0.06em;
+  margin-top: -0.08em;
+  margin-bottom: -0.18em;
+  margin-left: -0.02em;
+  margin-right: -0.06em;
+  vertical-align: top;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.px-hero-title {
+  font-family: var(--font-display, -apple-system, BlinkMacSystemFont, sans-serif) !important;
+  font-size: clamp(42px, 5.8vw, 76px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.03em !important;
+  font-weight: 700 !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 60%, #94A3B8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+  margin: 0;
+  max-width: 920px;
+}
+
+h2.px-apple-gradient-text,
+h2 .px-apple-gradient-text {
+  line-height: 1.22 !important;
+}
+
+h3.px-apple-gradient-text,
+h3 .px-apple-gradient-text {
+  line-height: 1.25 !important;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY — KEYBOARD FOCUS, SKIP LINK, FORCED COLORS
+   WCAG 2.1 AA: 2.4.7 Focus Visible, 2.4.1 Bypass Blocks.
+   ========================================================================== */
+
+/* Single source of truth for the keyboard focus ring. :focus-visible keeps it
+   off mouse clicks while guaranteeing it for keyboard and AT users. The whole
+   build previously shipped zero focus indicators outside form inputs. */
+:where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #2997ff !important;
+  outline-offset: 3px !important;
+  border-radius: inherit;
+}
+
+/* Dark glass surfaces need the halo to stay readable against the blur. */
+.px-hub-card-btn:focus-visible,
+.px-faq-trigger:focus-visible,
+.px-calc-tab-btn:focus-visible,
+.px-calc-pill-btn:focus-visible,
+.px-step-indicator:focus-visible {
+  outline: 2px solid #2997ff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px rgba(41, 151, 255, 0.22) !important;
+}
+
+/* Skip link — visually hidden until focused, then pinned to the top-left. */
+.px-skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 2000;
+  padding: 12px 20px;
+  background: #161617;
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.px-skip-link:focus {
+  top: 12px;
+}
+
+/* Gradient-clipped headings render as transparent text when the UA overrides
+   colours (Windows High Contrast) or when printing. Restore a solid fill. */
+@media (forced-colors: active) {
+  .px-apple-gradient-text {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: CanvasText !important;
+  }
+}
+
+@media print {
+  .px-apple-gradient-text {
+    background: none !important;
+    -webkit-text-fill-color: #000 !important;
+    color: #000 !important;
+  }
+}
+
+/* Comfortable touch targets on the compact calculator controls (was ~32-34px). */
+.px-calc-tab-btn,
+.px-calc-pill-btn {
+  min-height: 44px;
+}
+
+/* The step rail is a 3px sliver; widen the hit area without moving the visual. */
+.px-step-indicator {
+  position: relative;
+}
+
+.px-step-indicator::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+}

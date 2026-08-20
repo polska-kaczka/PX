@@ -1,0 +1,67 @@
+/* ==========================================================================
+   PX KABEL DESIGN SYSTEM — FONTS CONFIGURATION
+   Apple SF Pro Display & SF Pro Text Local Type Stack
+   ========================================================================== */
+
+/* SF Pro Display — 400 (Regular) */
+@font-face {
+  font-family: 'SF Pro Display';
+  src: local('SF Pro Display Regular'), local('SF Pro Display'), local('.SFUIDisplay-Regular');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Display — 600 (Semibold) */
+@font-face {
+  font-family: 'SF Pro Display';
+  src: local('SF Pro Display Semibold'), local('SF Pro Display-Semibold'), local('.SFUIDisplay-Semibold');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Display — 700 (Bold) */
+@font-face {
+  font-family: 'SF Pro Display';
+  src: local('SF Pro Display Bold'), local('SF Pro Display-Bold'), local('.SFUIDisplay-Bold');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Text — 400 (Regular) */
+@font-face {
+  font-family: 'SF Pro Text';
+  src: local('SF Pro Text Regular'), local('SF Pro Text'), local('.SFUIText-Regular');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Text — 500 (Medium) */
+@font-face {
+  font-family: 'SF Pro Text';
+  src: local('SF Pro Text Medium'), local('SF Pro Text-Medium'), local('.SFUIText-Medium');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SF Pro Text — 600 (Semibold) */
+@font-face {
+  font-family: 'SF Pro Text';
+  src: local('SF Pro Text Semibold'), local('SF Pro Text-Semibold'), local('.SFUIText-Semibold');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* SF Pro is only present on Apple platforms; the stack below is what the
+     majority of Windows/Android visitors actually get, so it is named explicitly
+     instead of collapsing to generic sans-serif. */
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

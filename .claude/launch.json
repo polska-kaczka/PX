@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "px-kabel-landing",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
+      "port": 9090,
+      "autoPort": true
+    }
+  ]
+}

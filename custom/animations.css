@@ -1,0 +1,684 @@
+/* ==========================================================================
+   PX KABEL — ANIMATIONS & KEYFRAMES (custom/animations.css)
+   Hardware Accelerated Reveals, Spotlight Hover, Marquee, Video Blend
+   ========================================================================== */
+
+:root {
+  --marquee-duration: 34s;
+  --reveal-duration: .75s;
+  --hero-reveal-duration: .6s;
+
+  /* Section-text choreography (kicker -> heading -> lead). Reuses the same
+     glide easing as the card reveal system so every motion in the page
+     reads as one family, while duration/role differ per element type. */
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-write: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-kicker: .5s;
+  --dur-write: .85s;
+  --dur-lead: .6s;
+  --delay-write: .22s;
+  --delay-lead: .5s;
+}
+
+/* Keyframes */
+@keyframes pxFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pxFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pxMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+[style*="pxMarquee"] {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Zero-Flicker Hardware-Accelerated Reveal System */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  will-change: opacity, transform;
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-reveal].px-revealed,
+[data-reveal][data-revealed="1"] {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   HERO VIDEO ANIMATION & DYNAMIC BLUR / DARKENING SYSTEM
+   Initial State: Video 100% visible and sharp during loading
+   Revealed State: Smooth transition to ambient dark blur (0.16 opacity, 12px blur)
+   ========================================================================== */
+.px-hero-ambient-glow {
+  display: none !important;
+}
+
+.px-hero-video {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  /* -57% instead of -50%: crops out the blank top margin the source clip
+     carries before the logo forms, and pulls the logo up so there's more
+     breathing room between it and the caption band at the bottom. */
+  transform: translate(-50%, -57%) scale(1.09) !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  opacity: 1 !important;
+  filter: brightness(1) blur(0px) !important;
+  transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: opacity, filter, transform;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+/* The logo stays sharp and prominent at all times — only a light settle-in,
+   never dimmed or blurred away, so it reads as the hero's true centerpiece. */
+#top.px-hero-revealed .px-hero-video {
+  opacity: 0.95 !important;
+  filter: blur(0px) brightness(0.97) !important;
+  transform: translate(-50%, -57%) scale(1.04) !important;
+}
+
+/* Bottom-only vignette — the logo's frame stays fully clear top-to-center;
+   darkening builds up only where the caption band sits, at the very bottom. */
+.px-hero-dark-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.55) 82%, rgba(0, 0, 0, 0.88) 100%) !important;
+  opacity: 0 !important;
+  transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+#top.px-hero-revealed .px-hero-dark-overlay {
+  opacity: 1 !important;
+}
+
+/* Slow breathing glow behind the logo — the one motivated bit of perpetual
+   motion in the hero: it keeps the eye anchored on the product centerpiece. */
+.px-hero-radial-glow {
+  animation: pxGlowPulse 7s ease-in-out infinite;
+  transform-origin: 50% 30%;
+}
+
+@keyframes pxGlowPulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes pxSlideInLeft {
+  from { transform: translate3d(-32px, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pxSlideInRight {
+  from { transform: translate3d(32px, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.px-hero-content-wrap {
+  opacity: 0 !important;
+  transform: translate3d(0, 24px, 0) !important;
+  filter: blur(6px) !important;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.9s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none;
+  will-change: opacity, transform, filter;
+  z-index: 2 !important;
+}
+
+#top.px-hero-revealed .px-hero-content-wrap {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+  filter: blur(0px) !important;
+  pointer-events: auto;
+}
+
+/* Left column (headline) and right column (proof + CTAs) converge toward
+   each other from the bottom edge, each line still fading up on its own
+   beat — layered motion reading as one arrival at the caption band. */
+#top.px-hero-revealed .px-hero-bottom-left {
+  animation: pxSlideInLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+#top.px-hero-revealed .px-hero-bottom-right {
+  animation: pxSlideInRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+
+#top.px-hero-revealed .px-hero-kicker {
+  animation: pxFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  text-shadow: none !important;
+}
+
+#top.px-hero-revealed .px-hero-title-bottom {
+  animation: pxFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+#top.px-hero-revealed .px-hero-lead-bottom {
+  animation: pxFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+  text-shadow: none !important;
+}
+
+#top.px-hero-revealed .px-hero-actions {
+  animation: pxFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-hero-video {
+    opacity: 0.9 !important;
+    filter: none !important;
+    transform: translate(-50%, -57%) scale(1.04) !important;
+  }
+  .px-hero-radial-glow {
+    animation: none !important;
+  }
+  .px-hero-dark-overlay {
+    opacity: 1 !important;
+  }
+  .px-hero-content-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+  .px-hero-bottom-left,
+  .px-hero-bottom-right {
+    transform: none !important;
+  }
+  .px-hero-kicker,
+  .px-hero-title-bottom,
+  .px-hero-lead-bottom,
+  .px-hero-actions {
+    animation: none !important;
+    text-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   SECTION TEXT CHOREOGRAPHY — kicker tick-in -> heading "write" wipe -> lead
+   Used on the intro block of every content section below the hero (metrics
+   stat labels excluded — those keep the counter system). Deliberately NOT
+   applied inside #anatomy (cable cross-section, driven by cable-player.js)
+   or #top (hero video/loading sequence) — both keep their own dedicated
+   choreography untouched. Every role below shares --ease-glide with the
+   generic [data-reveal] card system so the whole page reads as one family
+   of motion, while each role gets a distinct signature.
+   ========================================================================== */
+
+/* Kicker — a hairline tick draws in first, then the label itself snaps into
+   focus from a wider, blurred tracking down to resting size. */
+.px-kicker-anim {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  opacity: 0;
+  transition: none !important;
+}
+
+.px-kicker-anim::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  flex: none;
+  background: linear-gradient(90deg, rgba(41, 151, 255, .9), rgba(161, 161, 166, .55));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.px-kicker-anim[data-reveal].px-revealed {
+  animation: pxKickerIn var(--dur-kicker) var(--ease-glide) both;
+}
+
+.px-kicker-anim[data-reveal].px-revealed::before {
+  animation: pxTickDraw var(--dur-kicker) var(--ease-write) both;
+}
+
+@keyframes pxKickerIn {
+  from { opacity: 0; transform: translate3d(-8px, 0, 0); letter-spacing: .26em; filter: blur(2px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); letter-spacing: .08em; filter: blur(0); }
+}
+
+@keyframes pxTickDraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Heading — a left-to-right "write" wipe: the line is clipped to zero width
+   and unclips like ink being laid down, with a thin glowing cursor tracing
+   the leading edge and fading out as it reaches the last word. */
+/* The reveal trigger (h2, normal full geometry so IntersectionObserver can
+   actually see it) is kept separate from the clipped element (inner span) —
+   a self-clipped target that starts at zero visible width never reports as
+   intersecting in some engines, which would permanently deadlock the reveal. */
+.px-write-heading {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.px-write-inner {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 100% 0 -0.12em);
+}
+
+.px-write-heading.px-revealed .px-write-inner {
+  animation: pxWriteClip var(--dur-write) var(--ease-write) var(--delay-write) both;
+}
+
+.px-write-inner::after {
+  content: "";
+  position: absolute;
+  top: .06em;
+  bottom: .1em;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffffff, #2997ff);
+  box-shadow: 0 0 10px rgba(41, 151, 255, .65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.px-write-heading.px-revealed .px-write-inner::after {
+  animation: pxWriteCursor var(--dur-write) var(--ease-write) var(--delay-write) both;
+}
+
+@keyframes pxWriteClip {
+  from { clip-path: inset(0 100% 0 -0.12em); }
+  to   { clip-path: inset(0 0% 0 -0.12em); }
+}
+
+@keyframes pxWriteCursor {
+  0%   { left: 0%; opacity: 1; }
+  90%  { left: 100%; opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* Lead paragraph — settles in a beat after the heading finishes writing. */
+.px-lead-anim {
+  opacity: 0;
+  transition: none !important;
+}
+
+.px-lead-anim[data-reveal].px-revealed {
+  animation: pxBodyIn var(--dur-lead) var(--ease-glide) var(--delay-lead) both;
+}
+
+@keyframes pxBodyIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ==========================================================================
+   CARD-INTERNAL ELEMENT CHOREOGRAPHY
+   Each field inside an already-tracked card (product, doc, case-study,
+   heavy-logistics) gets its own small, distinct motion, keyed off the
+   card's own .px-revealed state — no extra IntersectionObserver targets
+   needed, so this can't hit the self-clip deadlock the headings had.
+   Amplitudes are kept small (sub-6px shifts, sub-5% scale) per brief: toned
+   down, not showy. Untouched: anything with its own hover/open-state
+   transform (buttons, chevrons, toggles) — layering an entrance transform
+   there would fight the interaction transform via animation fill-mode.
+   ========================================================================== */
+
+@keyframes pxBadgePop {
+  0%   { opacity: 0; transform: scale(.8); }
+  70%  { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pxFocusPull {
+  from { opacity: 0; transform: scale(1.03); filter: blur(3px); }
+  to   { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes pxRowIn {
+  from { opacity: 0; transform: translate3d(-8px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pxIconSettle {
+  from { opacity: 0; transform: scale(.72) rotate(-8deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* Product cards */
+.px-product-card .px-product-cat { opacity: 0; }
+.px-product-card.px-revealed .px-product-cat {
+  animation: pxBadgePop .4s var(--ease-write) .05s both;
+}
+
+.px-product-card .px-product-title { opacity: 0; }
+.px-product-card.px-revealed .px-product-title {
+  animation: pxFocusPull .45s var(--ease-glide) .12s both;
+}
+
+.px-product-card .px-product-desc { opacity: 0; }
+.px-product-card.px-revealed .px-product-desc {
+  animation: pxBodyIn .4s var(--ease-glide) .2s both;
+}
+
+.px-product-card .px-product-spec-row { opacity: 0; }
+.px-product-card.px-revealed .px-product-spec-row:nth-of-type(1) {
+  animation: pxRowIn .38s var(--ease-glide) .27s both;
+}
+.px-product-card.px-revealed .px-product-spec-row:nth-of-type(2) {
+  animation: pxRowIn .38s var(--ease-glide) .33s both;
+}
+
+/* Documentation cards */
+.px-doc-card .px-doc-card-icon { opacity: 0; }
+.px-doc-card.px-revealed .px-doc-card-icon {
+  animation: pxIconSettle .45s var(--ease-glide) .04s both;
+}
+.px-doc-card .px-doc-card-badges { opacity: 0; }
+.px-doc-card.px-revealed .px-doc-card-badges {
+  animation: pxBadgePop .4s var(--ease-write) .1s both;
+}
+.px-doc-card .px-doc-card-title { opacity: 0; }
+.px-doc-card.px-revealed .px-doc-card-title {
+  animation: pxSlideFade .4s var(--ease-glide) .16s both;
+}
+
+@keyframes pxSlideFade {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Logistics feature cards (cutting / drums / fleet) */
+.px-heavy-card .px-heavy-icon-box { opacity: 0; }
+.px-heavy-card.px-revealed .px-heavy-icon-box {
+  animation: pxIconSettle .45s var(--ease-glide) both;
+}
+
+/* Case studies — narrative content, so the title gets a typewriter-style
+   stepped reveal (a chunky clip wipe rather than a smooth one) with a
+   trailing caret, distinct from the section heading's smooth "write". */
+.px-case-card .px-case-title {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 100% 0 -0.06em);
+}
+.px-case-card.px-revealed .px-case-title {
+  animation: pxWriteClip 1s steps(22, end) .1s both;
+}
+.px-case-card .px-case-title::after {
+  content: "";
+  position: absolute;
+  top: .1em;
+  bottom: .12em;
+  left: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #ffffff, #2997ff);
+  opacity: 0;
+}
+.px-case-card.px-revealed .px-case-title::after {
+  animation: pxWriteCursor 1s steps(22, end) .1s both;
+}
+
+/* FAQ question text — the hit-target/chevron keep their own interaction
+   transforms untouched; only the label text gets an entrance. */
+.px-faq-item .px-faq-trigger > span:first-child { opacity: 0; }
+.px-faq-item.px-revealed .px-faq-trigger > span:first-child {
+  animation: pxBodyIn .4s var(--ease-glide) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-write-inner {
+    clip-path: none !important;
+  }
+  .px-kicker-anim {
+    letter-spacing: normal !important;
+    filter: none !important;
+  }
+  .px-kicker-anim::before,
+  .px-write-inner::after {
+    display: none !important;
+  }
+  .px-product-cat, .px-product-title, .px-product-desc, .px-product-spec-row,
+  .px-doc-card-icon, .px-doc-card-badges, .px-doc-card-title,
+  .px-heavy-icon-box, .px-case-title, .px-faq-trigger > span:first-child {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .px-case-title::after {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   THIRD PASS — CALCULATOR, METRIC TILES, LOGISTICS DOCK, CONTACT FORM
+   Broader per-element coverage. Every rule below is a descendant selector
+   keyed off a card/panel-level .px-revealed class that already exists (no
+   new IntersectionObserver targets), and none touches a property an
+   interactive hover/active/focus state also animates (checked: segmented
+   buttons, hub-dock buttons and control cards only transition background /
+   border / box-shadow — never transform — so an entrance transform can't
+   deadlock against them the way it would on the CTA button or FAQ chevron,
+   which are deliberately left alone below).
+   ========================================================================== */
+
+@keyframes pxLabelIn {
+  from { opacity: 0; transform: translate3d(0, -4px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pxNumberIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.96); filter: blur(2px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+
+/* Calculator — left input card */
+.px-calc-grid .px-calc-section-label { opacity: 0; }
+.px-calc-grid.px-revealed .px-calc-section-label {
+  animation: pxLabelIn .4s var(--ease-glide) .1s both;
+}
+
+.px-calc-grid .px-calc-segmented-btn { opacity: 0; }
+.px-calc-grid.px-revealed .px-calc-segmented-btn { animation: pxBadgePop .35s var(--ease-write) both; }
+.px-calc-grid.px-revealed .px-calc-segmented-btn:nth-child(1) { animation-delay: .16s; }
+.px-calc-grid.px-revealed .px-calc-segmented-btn:nth-child(2) { animation-delay: .2s; }
+.px-calc-grid.px-revealed .px-calc-segmented-btn:nth-child(3) { animation-delay: .24s; }
+.px-calc-grid.px-revealed .px-calc-segmented-btn:nth-child(4) { animation-delay: .28s; }
+
+.px-calc-grid .px-calc-control-card { opacity: 0; }
+.px-calc-grid.px-revealed .px-calc-control-card { animation: pxBodyIn .5s var(--ease-glide) both; }
+.px-calc-grid.px-revealed .px-calc-control-card:nth-child(1) { animation-delay: .2s; }
+.px-calc-grid.px-revealed .px-calc-control-card:nth-child(2) { animation-delay: .27s; }
+
+/* Calculator — right results card */
+.px-calc-results-card .px-calc-result-badge { opacity: 0; }
+.px-calc-results-card.px-revealed .px-calc-result-badge,
+.px-calc-grid.px-revealed .px-calc-result-badge {
+  animation: pxLabelIn .4s var(--ease-glide) .1s both;
+}
+
+.px-calc-results-card .px-calc-result-value { opacity: 0; }
+.px-calc-results-card.px-revealed .px-calc-result-value,
+.px-calc-grid.px-revealed .px-calc-result-value {
+  display: inline-block;
+  animation: pxNumberIn .55s var(--ease-glide) .18s both;
+}
+
+.px-calc-results-card .px-calc-result-product-box { opacity: 0; }
+.px-calc-results-card.px-revealed .px-calc-result-product-box,
+.px-calc-grid.px-revealed .px-calc-result-product-box {
+  animation: pxBodyIn .45s var(--ease-glide) .3s both;
+}
+
+.px-calc-results-card .px-calc-metric-tile { opacity: 0; }
+.px-calc-results-card.px-revealed .px-calc-metric-tile,
+.px-calc-grid.px-revealed .px-calc-metric-tile { animation: pxRowIn .4s var(--ease-glide) both; }
+.px-calc-results-card.px-revealed .px-calc-metric-tile:nth-child(1),
+.px-calc-grid.px-revealed .px-calc-metric-tile:nth-child(1) { animation-delay: .38s; }
+.px-calc-results-card.px-revealed .px-calc-metric-tile:nth-child(2),
+.px-calc-grid.px-revealed .px-calc-metric-tile:nth-child(2) { animation-delay: .43s; }
+.px-calc-results-card.px-revealed .px-calc-metric-tile:nth-child(3),
+.px-calc-grid.px-revealed .px-calc-metric-tile:nth-child(3) { animation-delay: .48s; }
+.px-calc-results-card.px-revealed .px-calc-metric-tile:nth-child(4),
+.px-calc-grid.px-revealed .px-calc-metric-tile:nth-child(4) { animation-delay: .53s; }
+
+.px-calc-results-card .px-calc-cta-btn { opacity: 0; }
+.px-calc-results-card.px-revealed .px-calc-cta-btn,
+.px-calc-grid.px-revealed .px-calc-cta-btn {
+  animation: pxBodyIn .4s var(--ease-glide) .58s both;
+}
+
+/* Calculator result values "live" — a quick pulse on every recalculation,
+   triggered from engineering-calc.js each time a slider/segmented control
+   changes the output, so the numbers read as reactive, not just printed. */
+@keyframes pxValuePulse {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.07); }
+}
+.px-value-pulse {
+  display: inline-block;
+  animation: pxValuePulse .35s var(--ease-write);
+}
+
+/* Metric tiles (Kapitał / Hub CEE / SLA / Czystość Cu) — the big number
+   already counts up; the label and note settle in just after it lands. */
+.px-metric-card > div:nth-child(2),
+.px-metric-card > div:nth-child(3) { opacity: 0; }
+.px-metric-card.px-revealed > div:nth-child(2) {
+  animation: pxLabelIn .4s var(--ease-glide) .3s both;
+}
+.px-metric-card.px-revealed > div:nth-child(3) {
+  animation: pxBodyIn .4s var(--ease-glide) .38s both;
+}
+
+/* Logistics dock — hub selector buttons step in one after another. */
+.px-logistics-terminal .px-hub-card-btn { opacity: 0; }
+.px-logistics-terminal.px-revealed .px-hub-card-btn {
+  animation: pxRowIn .45s var(--ease-glide) both;
+}
+.px-logistics-terminal.px-revealed .px-hub-card-btn:nth-child(1) { animation-delay: .1s; }
+.px-logistics-terminal.px-revealed .px-hub-card-btn:nth-child(2) { animation-delay: .18s; }
+.px-logistics-terminal.px-revealed .px-hub-card-btn:nth-child(3) { animation-delay: .26s; }
+.px-logistics-terminal.px-revealed .px-hub-card-btn:nth-child(4) { animation-delay: .34s; }
+
+/* Contact form fields — a light diagonal cascade, not a slow crawl. */
+.px-form-field { opacity: 0; }
+#px-rfq-form.px-revealed .px-form-field {
+  animation: pxRowIn .4s var(--ease-glide) both;
+}
+#px-rfq-form.px-revealed .px-form-field:nth-of-type(1) { animation-delay: .06s; }
+#px-rfq-form.px-revealed .px-form-field:nth-of-type(2) { animation-delay: .11s; }
+#px-rfq-form.px-revealed .px-form-field:nth-of-type(3) { animation-delay: .16s; }
+#px-rfq-form.px-revealed .px-form-field:nth-of-type(4) { animation-delay: .21s; }
+#px-rfq-form.px-revealed .px-rfq-dropzone {
+  animation: pxBodyIn .45s var(--ease-glide) .26s both;
+}
+
+/* The dropzone's own upload glyph drops in from above and lands — a small
+   literal touch ("drop" zone) that nothing else on the page does. */
+@keyframes pxDropIn {
+  from { opacity: 0; transform: translate3d(0, -14px, 0); }
+  60%  { opacity: 1; }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.px-rfq-dropzone svg { opacity: 0; }
+#px-rfq-form.px-revealed .px-rfq-dropzone svg {
+  animation: pxDropIn .5s var(--ease-write) .32s both;
+}
+
+/* Case study result checkmark line — follows the typed title. */
+.px-case-card .px-case-result { opacity: 0; }
+.px-case-card.px-revealed .px-case-result {
+  animation: pxBodyIn .4s var(--ease-glide) 1.05s both;
+}
+
+/* FAQ — each item grows its own left index bar downward as it settles in,
+   a distinct "checklist" motif nothing else in the page uses. The chevron's
+   own rotate transform (open/close) is left completely untouched. */
+.px-faq-item {
+  position: relative;
+}
+.px-faq-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #2997ff, rgba(161, 161, 166, .4));
+  transform: scaleY(0);
+  transform-origin: top;
+  pointer-events: none;
+}
+.px-faq-item.px-revealed::before {
+  animation: pxAccentGrow .5s var(--ease-write) .05s both;
+}
+@keyframes pxAccentGrow {
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-calc-section-label, .px-calc-segmented-btn, .px-calc-control-card,
+  .px-calc-result-badge, .px-calc-result-value, .px-calc-result-product-box,
+  .px-calc-metric-tile, .px-calc-cta-btn,
+  .px-metric-card > div, .px-hub-card-btn, .px-form-field, .px-rfq-dropzone,
+  .px-case-result, .px-rfq-dropzone svg, .px-doc-card-title {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .px-faq-item::before {
+    transform: scaleY(1) !important;
+    animation: none !important;
+  }
+}
