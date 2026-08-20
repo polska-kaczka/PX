@@ -31,7 +31,7 @@ const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.json', '.svg']);
 const server = http.createServer((req, res) => {
   let reqUrl = decodeURIComponent(req.url.split('?')[0]);
   if (reqUrl === '/' || reqUrl === '' || reqUrl === '/home-pl' || reqUrl === '/home-pl.html') {
-    reqUrl = '/home-pl.dc.html';
+    reqUrl = '/index.html';
   }
   
   let filePath = path.join(PUBLIC_DIR, reqUrl);

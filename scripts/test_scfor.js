@@ -1,5 +1,5 @@
 const fs = require('fs');
-const html = fs.readFileSync('home-pl.dc.html', 'utf8');
+const html = fs.readFileSync('index.html', 'utf8');
 
 const regex = /<sc-for\s+list="([^"]+)"[^>]*>([\s\S]*?)<\/sc-for>/g;
 let match;
